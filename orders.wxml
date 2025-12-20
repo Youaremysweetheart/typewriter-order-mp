@@ -1,0 +1,47 @@
+<!-- pages/orders/orders.wxml -->
+<view class="container">
+  <!-- 订单列表 -->
+  <view class="orders-list" wx:if="{{orders.length > 0}}">
+    <view class="order-card" wx:for="{{orders}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <!-- 订单头部 -->
+      <view class="order-header">
+        <view class="order-id">订单号: {{item.id}}</view>
+        <view class="order-status" style="color: {{statusConfig[item.status].color}}">
+          {{statusConfig[item.status].text}}
+        </view>
+      </view>
+
+      <!-- 订单内容 -->
+      <view class="order-content">
+        <view class="content-icon">📄</view>
+        <view class="content-info">
+          <view class="content-name">{{item.fileName}}</view>
+          <view class="content-detail">
+            <text>{{item.printType}}</text>
+            <text class="dot">·</text>
+            <text>{{item.copies}}份</text>
+            <text class="dot" wx:if="{{item.pages > 1}}">·</text>
+            <text wx:if="{{item.pages > 1}}">{{item.pages}}页</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 订单底部 -->
+      <view class="order-footer">
+        <view class="order-time">{{item.createTime}}</view>
+        <view class="order-amount">¥{{item.totalAmount}}</view>
+      </view>
+
+      <!-- 取件方式标签 -->
+      <view class="delivery-tag">{{item.deliveryType}}</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{orders.length === 0}}">
+    <view class="empty-icon">📋</view>
+    <view class="empty-text">暂无订单</view>
+    <view class="empty-tip">快去下单打印吧~</view>
+    <button class="empty-btn" bindtap="goToPrint">立即下单</button>
+  </view>
+</view>

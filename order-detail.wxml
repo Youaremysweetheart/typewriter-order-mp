@@ -1,0 +1,127 @@
+<!-- pages/order-detail/order-detail.wxml -->
+<view class="container" wx:if="{{order}}">
+  <!-- 状态步骤条 -->
+  <view class="status-section">
+    <view class="status-header">
+      <view class="status-icon" style="color: {{statusConfig[order.status].color}}">
+        {{statusIcons[order.status]}}
+      </view>
+      <view class="status-text" style="color: {{statusConfig[order.status].color}}">
+        {{statusConfig[order.status].text}}
+      </view>
+    </view>
+
+    <!-- 步骤条 -->
+    <view class="steps" wx:if="{{statusConfig[order.status].steps.length > 0}}">
+      <view class="step" wx:for="{{statusConfig[order.status].steps}}" wx:key="index">
+        <view class="step-dot {{index < currentStep ? 'active' : ''}}"></view>
+        <view class="step-line" wx:if="{{index < statusConfig[order.status].steps.length - 1}}"></view>
+        <view class="step-text {{index < currentStep ? 'active' : ''}}">{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 状态提示 -->
+    <view class="status-tip">
+      <text wx:if="{{order.status === 'paid'}}">您的订单已提交，我们会尽快开始打印</text>
+      <text wx:if="{{order.status === 'printing'}}">正在为您打印中，请稍候</text>
+      <text wx:if="{{order.status === 'ready'}}">您的文件已打印完成，请到店取件</text>
+      <text wx:if="{{order.status === 'delivering'}}">配送员正在为您送货中</text>
+      <text wx:if="{{order.status === 'finished'}}">感谢您的使用，期待下次为您服务</text>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="section">
+    <view class="section-title">订单信息</view>
+    <view class="info-item">
+      <view class="info-label">订单编号</view>
+      <view class="info-value">{{order.id}}</view>
+    </view>
+    <view class="info-item">
+      <view class="info-label">下单时间</view>
+      <view class="info-value">{{order.createTime}}</view>
+    </view>
+    <view class="info-item" wx:if="{{order.payTime}}">
+      <view class="info-label">支付时间</view>
+      <view class="info-value">{{order.payTime}}</view>
+    </view>
+  </view>
+
+  <!-- 打印内容 -->
+  <view class="section">
+    <view class="section-title">打印内容</view>
+    <view class="content-card">
+      <view class="content-icon">📄</view>
+      <view class="content-info">
+        <view class="content-name">{{order.fileName}}</view>
+        <view class="content-preview" wx:if="{{order.content}}">{{order.content}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 打印参数 -->
+  <view class="section">
+    <view class="section-title">打印参数</view>
+    <view class="info-item">
+      <view class="info-label">打印类型</view>
+      <view class="info-value">{{order.printType}}</view>
+    </view>
+    <view class="info-item">
+      <view class="info-label">打印份数</view>
+      <view class="info-value">{{order.copies}}份</view>
+    </view>
+    <view class="info-item">
+      <view class="info-label">页数</view>
+      <view class="info-value">{{order.pages}}页</view>
+    </view>
+    <view class="info-item" wx:if="{{order.remark}}">
+      <view class="info-label">备注信息</view>
+      <view class="info-value">{{order.remark}}</view>
+    </view>
+  </view>
+
+  <!-- 取件方式 -->
+  <view class="section">
+    <view class="section-title">取件方式</view>
+    <view class="info-item">
+      <view class="info-label">方式</view>
+      <view class="info-value">{{order.deliveryType}}</view>
+    </view>
+    <view class="info-item" wx:if="{{order.deliveryAddress}}">
+      <view class="info-label">配送地址</view>
+      <view class="info-value">{{order.deliveryAddress}}</view>
+    </view>
+  </view>
+
+  <!-- 费用明细 -->
+  <view class="section price-section">
+    <view class="section-title">费用明细</view>
+    <view class="price-item">
+      <view class="price-label">单价</view>
+      <view class="price-value">¥{{order.unitPrice}}</view>
+    </view>
+    <view class="price-item">
+      <view class="price-label">份数</view>
+      <view class="price-value">×{{order.copies}}</view>
+    </view>
+    <view class="price-item">
+      <view class="price-label">页数</view>
+      <view class="price-value">×{{order.pages}}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="price-total">
+      <view class="total-label">实付金额</view>
+      <view class="total-value">¥{{order.totalAmount}}</view>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view style="height: 40rpx;"></view>
+</view>
+
+<!-- 订单不存在 -->
+<view class="empty-order" wx:if="{{!order}}">
+  <view class="empty-icon">❌</view>
+  <view class="empty-text">订单不存在</view>
+  <button class="back-btn" bindtap="goBack">返回</button>
+</view>
