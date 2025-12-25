@@ -1,0 +1,54 @@
+<!-- pages/mine/mine.wxml -->
+<view class="container">
+  <!-- 用户信息区 -->
+  <view class="user-section">
+    <view class="user-info" bindtap="handleLogin">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"/>
+      <view class="user-detail">
+        <view class="nickname">{{userInfo.nickName || '点击登录'}}</view>
+        <view class="user-tip">{{userInfo.nickName ? '已登录' : '登录后享受更多服务'}}</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 余额卡片 -->
+  <view class="balance-card">
+    <view class="balance-header">
+      <view class="balance-label">我的余额</view>
+      <view class="balance-icon">💰</view>
+    </view>
+    <view class="balance-amount">¥{{balance}}</view>
+    <button class="recharge-btn" bindtap="handleRecharge">充值</button>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goToOrders">
+      <view class="menu-icon">📋</view>
+      <view class="menu-text">我的订单</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="showComingSoon">
+      <view class="menu-icon">⭐</view>
+      <view class="menu-text">我的收藏</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="showComingSoon">
+      <view class="menu-icon">🎁</view>
+      <view class="menu-text">优惠券</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="showComingSoon">
+      <view class="menu-icon">⚙️</view>
+      <view class="menu-text">设置</view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 广告/功能区 -->
+  <view class="feature-banner">
+    <view class="banner-title">🎉 新用户福利</view>
+    <view class="banner-desc">首次下单立减5元，快来体验吧！</view>
+  </view>
+</view>

@@ -1,0 +1,170 @@
+<!-- pages/print/print.wxml -->
+<view class="container">
+  <!-- 内容来源 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">打印内容</view>
+      <view class="section-required">*必填</view>
+    </view>
+    
+    <!-- 内容类型选择 -->
+    <view class="content-type-tabs">
+      <view class="tab {{contentType === 'text' ? 'active' : ''}}" bindtap="switchContentType" data-type="text">
+        文字输入
+      </view>
+      <view class="tab {{contentType === 'file' ? 'active' : ''}}" bindtap="switchContentType" data-type="file">
+        文件上传
+      </view>
+    </view>
+
+    <!-- 文字输入 -->
+    <view class="content-input" wx:if="{{contentType === 'text'}}">
+      <textarea 
+        class="textarea" 
+        placeholder="请输入要打印的文字内容..."
+        value="{{textContent}}"
+        bindinput="onTextInput"
+        maxlength="5000"
+        show-confirm-bar="{{false}}"
+      />
+      <view class="char-count">{{textContent.length}}/5000</view>
+    </view>
+
+    <!-- 文件上传 -->
+    <view class="file-upload" wx:if="{{contentType === 'file'}}">
+      <view class="upload-btn" bindtap="chooseFile" wx:if="{{!uploadedFile}}">
+        <view class="upload-icon">📁</view>
+        <view class="upload-text">点击选择文件</view>
+        <view class="upload-tip">支持 doc/docx/pdf/jpg/png，不超过10MB</view>
+      </view>
+      
+      <view class="file-info" wx:if="{{uploadedFile}}">
+        <view class="file-name">📄 {{uploadedFile.fileName}}</view>
+        <view class="file-size">{{uploadedFile.fileSize}}</view>
+        <view class="file-remove" bindtap="removeFile">×</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 打印参数 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">打印设置</view>
+    </view>
+
+    <!-- 打印类型 -->
+    <view class="param-item">
+      <view class="param-label">打印类型</view>
+      <view class="param-value">{{printType}}</view>
+    </view>
+
+    <!-- 打印份数 -->
+    <view class="param-item">
+      <view class="param-label">打印份数</view>
+      <view class="stepper">
+        <view class="stepper-btn {{copies <= 1 ? 'disabled' : ''}}" bindtap="decreaseCopies">-</view>
+        <view class="stepper-value">{{copies}}</view>
+        <view class="stepper-btn {{copies >= 99 ? 'disabled' : ''}}" bindtap="increaseCopies">+</view>
+      </view>
+    </view>
+
+    <!-- 页数（可选） -->
+    <view class="param-item">
+      <view class="param-label">页数</view>
+      <input 
+        class="param-input" 
+        type="number" 
+        value="{{pages}}"
+        bindinput="onPagesInput"
+        placeholder="请输入页数"
+      />
+    </view>
+
+    <!-- 备注 -->
+    <view class="param-item-full">
+      <view class="param-label">备注信息</view>
+      <textarea 
+        class="remark-input" 
+        placeholder="如有特殊要求请在此说明（选填）"
+        value="{{remark}}"
+        bindinput="onRemarkInput"
+        maxlength="200"
+      />
+    </view>
+  </view>
+
+  <!-- 取件方式 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">取件方式</view>
+      <view class="section-required">*必选</view>
+    </view>
+
+    <view class="delivery-options">
+      <view class="delivery-option {{deliveryType === 'pickup' ? 'active' : ''}}" bindtap="selectDelivery" data-type="pickup">
+        <view class="option-icon">🏪</view>
+        <view class="option-text">到店自取</view>
+        <view class="option-check" wx:if="{{deliveryType === 'pickup'}}">✓</view>
+      </view>
+      <view class="delivery-option {{deliveryType === 'delivery' ? 'active' : ''}}" bindtap="selectDelivery" data-type="delivery">
+        <view class="option-icon">🚚</view>
+        <view class="option-text">配送上门</view>
+        <view class="option-check" wx:if="{{deliveryType === 'delivery'}}">✓</view>
+      </view>
+    </view>
+
+    <!-- 配送地址 -->
+    <view class="address-input" wx:if="{{deliveryType === 'delivery'}}">
+      <textarea 
+        class="address-textarea" 
+        placeholder="请输入详细的配送地址"
+        value="{{deliveryAddress}}"
+        bindinput="onAddressInput"
+        maxlength="100"
+      />
+    </view>
+  </view>
+
+  <!-- 价格明细 -->
+  <view class="section price-section">
+    <view class="price-item">
+      <view class="price-label">单价</view>
+      <view class="price-value">¥{{unitPrice}}</view>
+    </view>
+    <view class="price-item">
+      <view class="price-label">份数</view>
+      <view class="price-value">×{{copies}}</view>
+    </view>
+    <view class="price-item">
+      <view class="price-label">页数</view>
+      <view class="price-value">×{{pages}}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="price-total">
+      <view class="total-label">预计总金额</view>
+      <view class="total-value">¥{{totalAmount}}</view>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view style="height: 120rpx;"></view>
+</view>
+
+<!-- 底部下单按钮 -->
+<view class="bottom-bar">
+  <view class="bottom-price">
+    <view class="bottom-label">合计</view>
+    <view class="bottom-value">¥{{totalAmount}}</view>
+  </view>
+  <button class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submitOrder" disabled="{{submitting}}">
+    {{submitting ? '提交中...' : '立即下单'}}
+  </button>
+</view>
+
+<!-- 加载蒙层 -->
+<view class="loading-mask" wx:if="{{loading}}">
+  <view class="loading-content">
+    <view class="loading-icon">⏳</view>
+    <view class="loading-text">{{loadingText}}</view>
+  </view>
+</view>

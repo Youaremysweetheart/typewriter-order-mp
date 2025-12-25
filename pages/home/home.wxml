@@ -1,0 +1,55 @@
+<!-- pages/home/home.wxml -->
+<view class="container">
+  <!-- 顶部广告/店铺信息 -->
+  <view class="banner">
+    <view class="banner-content">
+      <view class="store-name">{{storeInfo.name}}</view>
+      <view class="store-desc">{{storeInfo.description}}</view>
+      <view class="store-info">
+        <text class="info-item">📍 {{storeInfo.address}}</text>
+        <text class="info-item">⏰ {{storeInfo.workTime}}</text>
+        <text class="info-item">📞 {{storeInfo.phone}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 打印服务卡片 -->
+  <view class="service-section">
+    <view class="section-title">选择打印服务</view>
+    <view class="service-card" bindtap="goToPrint">
+      <view class="service-icon">🖨️</view>
+      <view class="service-content">
+        <view class="service-name">打字机文字打印</view>
+        <view class="service-desc">支持文字内容及多种格式文件</view>
+        <view class="service-price">
+          <text class="price-label">起步价</text>
+          <text class="price-value">¥5.00</text>
+        </view>
+      </view>
+      <view class="service-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 服务特点 -->
+  <view class="features-section">
+    <view class="section-title">服务特点</view>
+    <view class="features-list">
+      <view class="feature-item">
+        <view class="feature-icon">⚡</view>
+        <view class="feature-text">快速打印</view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">✨</view>
+        <view class="feature-text">品质保证</view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">🚚</view>
+        <view class="feature-text">配送到家</view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">💰</view>
+        <view class="feature-text">价格实惠</view>
+      </view>
+    </view>
+  </view>
+</view>
